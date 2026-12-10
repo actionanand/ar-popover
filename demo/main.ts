@@ -10,8 +10,8 @@ import { MdePopoverModule } from '@ng-ar/ar-popover';
     <main>
       <nav aria-label="Version navigation"><a href="../">All demos</a><a href="https://github.com/actionanand/ar-popover/tree/3-popover-ng-17">Source &amp; README</a><a href="https://www.npmjs.com/package/@ng-ar/ar-popover">npm package</a></nav>
       <h1>Angular 17 · Legacy Popover</h1>
-      <p>Interactive examples of @ng-ar/ar-popover 17.0.1, using the original MdePopover API.</p>
-      <p class="notice">Deprecated package. For new development use <a href="https://www.npmjs.com/package/@ng-ar/popover">@ng-ar/popover</a>.</p>
+      <p>Interactive examples of &#64;ng-ar/ar-popover 17.0.1, using the original MdePopover API.</p>
+      <p class="notice">Deprecated package. For new development use <a href="https://www.npmjs.com/package/@ng-ar/popover">&#64;ng-ar/popover</a>.</p>
       <div class="examples">
         <section><h2>Click menu</h2><p>Open an anchored panel. Click outside to dismiss.</p>
           <button type="button" [mdePopoverTriggerFor]="menu" mdePopoverTriggerOn="click">Open menu</button>
