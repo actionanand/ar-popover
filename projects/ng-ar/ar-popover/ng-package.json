@@ -3,5 +3,9 @@
   "dest": "../../../dist/ng-ar/ar-popover",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    "README.md",
+    "LICENSE"
+  ]
 }

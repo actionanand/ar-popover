@@ -1,0 +1,89 @@
+name: Legacy Popover demos
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legacy-popover-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - angular: 15
+            ref: 1-popover-ng-15
+          - angular: 16
+            ref: 2-popover-ng-16
+          - angular: 17
+            ref: 3-popover-ng-17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+          cache: npm
+      - name: Install historical workspace dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Build library and independent demo
+        run: |
+          npm run legacy:build
+          npx ng build legacy-popover-demo --configuration production --base-href /ar-popover/angular-${{ matrix.angular }}/
+      - name: Verify package and demo output
+        run: |
+          test -f dist/legacy-popover-demo/index.html
+          grep -F '/ar-popover/angular-${{ matrix.angular }}/' dist/legacy-popover-demo/index.html
+          npm run legacy:pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-${{ matrix.angular }}
+          path: dist/legacy-popover-demo
+          if-no-files-found: error
+
+  assemble:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: demo-*
+          path: staging
+      - name: Assemble versioned site
+        run: |
+          mkdir -p site
+          for version in 15 16 17; do
+            test -f "staging/demo-$version/index.html"
+            mv "staging/demo-$version" "site/angular-$version"
+          done
+          cp demo/landing.html site/index.html
+          cp LICENSE.md site/LICENSE.txt
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

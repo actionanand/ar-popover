@@ -9,7 +9,11 @@
     "build:prod": "ng build @ng-ar/ar-popover --configuration production",
     "build:pack": "ng-packagr -p ./projects/ng-ar/ar-popover/ng-package.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "legacy:build": "ng build @ng-ar/ar-popover --configuration production",
+    "legacy:demo": "ng build legacy-popover-demo --configuration production",
+    "legacy:serve": "npm run legacy:build && ng serve legacy-popover-demo",
+    "legacy:pack": "npm pack ./dist/ng-ar/ar-popover --pack-destination dist"
   },
   "private": true,
   "dependencies": {
@@ -41,5 +45,15 @@
     "karma-jasmine-html-reporter": "~2.0.0",
     "ng-packagr": "^17.0.2",
     "typescript": "~5.2.2"
+  },
+  "description": "Historical Angular Popover workspace (deprecated package)",
+  "license": "MIT",
+  "homepage": "https://actionanand.github.io/ar-popover/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/actionanand/ar-popover.git"
+  },
+  "bugs": {
+    "url": "https://github.com/actionanand/ar-popover/issues"
   }
 }
