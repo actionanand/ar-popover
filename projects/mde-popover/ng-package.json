@@ -3,5 +3,9 @@
   "dest": "../../dist/mde-popover",
   "lib": {
     "entryFile": "src/public_api.ts"
-  }
+  },
+  "assets": [
+    "README.md",
+    "LICENSE"
+  ]
 }
