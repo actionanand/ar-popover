@@ -1,113 +1,138 @@
-# Angular Popover
+# Angular Popover (legacy)
 
-[![npm version](https://badge.fury.io/js/%40material-extended%2Fmde.svg)](https://www.npmjs.com/package/%40material-extended%2Fmde)
-[![Build Status](https://travis-ci.org/material-extended/popover.svg?branch=master)](https://travis-ci.org/material-extended/popover)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://conventionalcommits.org)
-[![Join the chat at https://gitter.im/material-extended/mde](https://badges.gitter.im/material-extended/mde.svg)](https://gitter.im/material-extended/mde?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fjoejordanbrown%2Fpopover.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fjoejordanbrown%2Fpopover?ref=badge_shield)
+`@ng-ar/ar-popover` is an Angular CDK-based floating panel library. This repository preserves the original directive-based API for existing Angular applications.
 
-#### Links
-[Popover Demo](https://uixd.co.uk/open-source-software/material-extended/demo) | [StackBlitz Template](https://stackblitz.com/edit/mde-popover)
+> **Deprecated:** New development has moved to [@ng-ar/popover](https://www.npmjs.com/package/@ng-ar/popover). This package is retained for historical compatibility. The replacement has renamed public symbols and selectors; review its documentation before migrating.
 
+**[Demo index](https://actionanand.github.io/ar-popover/) · [Angular 16 examples](https://actionanand.github.io/ar-popover/angular-16/) · [Source](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16) · [Issues](https://github.com/actionanand/ar-popover/issues)**
 
+The hosted demos are built from the corresponding compatibility branch using GitHub Actions.
 
-### Project status
-Angular Popover is production ready.
+## Compatibility
 
-This was originally created as an example for a `@angular/material` issue feature request.
-Issue can be found at [angular/material2#2691](https://github.com/angular/material2/issues/2691)
+| Angular | Package major | Source | Demo |
+| --- | --- | --- | --- |
+| 15.x | 15.x | [Angular 15](https://github.com/actionanand/ar-popover/tree/1-popover-ng-15) | [Examples](https://actionanand.github.io/ar-popover/angular-15/) |
+| 16.x | 16.x | [Angular 16](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16) | [Examples](https://actionanand.github.io/ar-popover/angular-16/) |
+| 17.x | 17.x | [Angular 17](https://github.com/actionanand/ar-popover/tree/3-popover-ng-17) | [Examples](https://actionanand.github.io/ar-popover/angular-17/) |
 
-If you'd like to contribute please create an issue or pull request.
+This README describes Angular 16 (`16.0.1`). These Angular versions are historical releases; this legacy package is not actively maintained.
 
+## Installation
 
+For existing Angular 16 applications, install the matching release and CDK major:
 
-### Examples
-
-**Material theme picker**
-
-[![Material theme picker](https://media.giphy.com/media/jsxheZJXN1346GD5St/giphy.gif)](https://stackblitz.com/edit/angular-popover-demo)
-
-**Standard popover**
-
-![image](https://cloud.githubusercontent.com/assets/10200431/22394189/02e9b21e-e511-11e6-9f91-c6b470a6b212.png)
-
-
-![image](https://cloud.githubusercontent.com/assets/10200431/22394186/e21a235c-e510-11e6-9cde-948b1a4382bc.png)
-
-**Google+ style popover**
-
-![image](https://cloud.githubusercontent.com/assets/10200431/22397870/4f27ddba-e573-11e6-943f-2d737b59d39e.png)
-
-
-
-
-
-### Installation
-Install npm package using:
-
-`yarn add @material-extended/mde`
-or
-`npm install @material-extended/mde`
-
-Install required packages @angular/cdk
-
-`yarn add @angular/cdk`
-or
-`npm install @angular/cdk`
-
-### Initial setup
-The CDK overlays depend on a small set of structural styles to work correctly. If you're using Angular Material, these styles have been included together with the theme, otherwise if you're using the CDK on its own, you'll have to include the styles yourself. You can do so by importing the prebuilt styles in your global stylesheet:
-
-@import '~@angular/cdk/overlay-prebuilt.css';
-
-### Import module
-
-app.module.ts
-```typescript
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-
-
-import { AppComponent } from './app.component';
-import { MdePopoverModule } from '@material-extended/mde';
-
-@NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    MdePopoverModule
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
+```bash
+npm install @ng-ar/ar-popover@16.0.1 @angular/cdk@16
 ```
 
-### Todo
-1. A design document needs creating to finalise requirements and API specifications.
-Once a document is created the component can be refactored and released as beta for testing.
-2. Refactor now that @angular/cdk is released.
+Match the peer dependency ranges declared by the package: `@angular/animations ^16.2.12`, `@angular/cdk ^16.2.14`, `@angular/common ^16.2.12`, `@angular/core ^16.2.12`. Include the Angular animations package and enable BrowserAnimationsModule or NoopAnimationsModule in the application. Angular Material is optional.
 
+Add CDK overlay structural styles to your global stylesheet:
 
-### Available features
+```css
+@import '@angular/cdk/overlay-prebuilt.css';
+```
 
-| Feature | Notes                                                                                | Docs                                                                        |
-|---------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| popover | In-progress ([popover demo](https://uixd.co.uk/open-source-software/material-extended/demo)) | [Docs](https://github.com/material-extended/mde/blob/master/projects/material-extended/mde/src/lib/popover/popover.md) |
+## Module setup
 
+```typescript
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MdePopoverModule } from '@ng-ar/ar-popover';
+import { AppComponent } from './app.component';
 
-### Issues
+@NgModule({
+  declarations: [AppComponent],
+  imports: [BrowserModule, BrowserAnimationsModule, MdePopoverModule],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+```
 
-Please report bugs and issues [here](https://github.com/material-extended/mde/issues).
+## Click popover
 
-### 
+```html
+<button type="button" [mdePopoverTriggerFor]="menu" mdePopoverTriggerOn="click">
+  Open menu
+</button>
+<mde-popover #menu="mdePopover" [mdePopoverOverlapTrigger]="false">
+  <div class="popover-panel">Settings and help</div>
+</mde-popover>
+```
 
-### License
-MIT © [Joe Jordan Brown](https://github.com/joejordanbrown)
+Style the projected content yourself; this library provides positioning and interaction, not a Material theme.
 
-[Angular Popover by UIXD](https://uixd.co.uk)
+```css
+.popover-panel {
+  background: white;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #0002;
+}
+```
 
+## Hover and manual controls
 
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fjoejordanbrown%2Fpopover.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2Fjoejordanbrown%2Fpopover?ref=badge_large)
+```html
+<button type="button" [mdePopoverTriggerFor]="preview" mdePopoverTriggerOn="hover">
+  Preview
+</button>
+<mde-popover #preview="mdePopover"
+  [mdeFocusTrapEnabled]="false" [mdeFocusTrapAutoCaptureEnabled]="false">
+  <div class="popover-panel">Preview text</div>
+</mde-popover>
+
+<button type="button" [mdePopoverTriggerFor]="editor" mdePopoverTriggerOn="none"
+  #trigger="mdePopoverTrigger" (click)="trigger.togglePopover()">Edit</button>
+<mde-popover #editor="mdePopover" [mdePopoverCloseOnClick]="false">
+  <div class="popover-panel">
+    <label>Name <input type="text"></label>
+    <button type="button" (click)="trigger.closePopover()">Done</button>
+  </div>
+</mde-popover>
+```
+
+Use click/manual triggers for interactive content. The trigger exposes openPopover(), closePopover(), togglePopover() and destroyPopover(), plus opened and closed events.
+
+## API overview
+
+| Input | Values / purpose |
+| --- | --- |
+| `mdePopoverPositionX` | before, after |
+| `mdePopoverPositionY` | above, below |
+| `mdePopoverTriggerOn` | click, hover, none |
+| `mdePopoverScrollStrategy` | noop, close, block, reposition (panel) |
+| `mdePopoverEnterDelay`, `mdePopoverLeaveDelay` | Delay in milliseconds |
+| `mdePopoverOverlapTrigger` | Allow overlap with the anchor |
+| `mdePopoverOffsetX`, `mdePopoverOffsetY` | Anchor offset in pixels |
+| `mdePopoverArrowOffsetX` | Arrow offset |
+| `mdePopoverArrowWidth`, `mdePopoverArrowColor` | Arrow styling |
+| `mdePopoverCloseOnClick` | Close on content click |
+| `mdePopoverBackdropCloseOnClick` | Close on backdrop click (trigger) |
+| `mdePopoverDisableAnimation` | Disable panel animation |
+| `mdeFocusTrapEnabled`, `mdeFocusTrapAutoCaptureEnabled` | Focus behavior |
+
+Use `[mdePopoverTargetAt]` with an element marked `mdePopoverTarget` (exported as `mdePopoverTarget`) for a shared anchor. The panel exposes the close event. See the [implementation](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16/projects/mde-popover/src/lib/popover) for the precise API.
+
+## Run the demo locally
+
+Use the corresponding branch with Node.js 18.20.8 (historical toolchain):
+
+```bash
+git clone https://github.com/actionanand/ar-popover.git
+cd ar-popover
+git switch 2-popover-ng-16
+npm ci --legacy-peer-deps
+npm run legacy:serve
+```
+
+Open http://localhost:4200/. Build and package the library with `npm run legacy:build` and `npm run legacy:pack`. The demo imports the compiled scoped package.
+
+## Attribution and license
+
+This is a fork and adaptation of [Angular Popover by Joe Jordan Brown / UIXD](https://github.com/joejordanbrown/popover), not an original implementation. The upstream project was created in connection with [Angular Material issue #2691](https://github.com/angular/components/issues/2691). The fork retains the original API and adapts it for historical Angular versions. Original contributors are credited through the Git history.
+
+Copyright (c) 2018 UIXD LTD. Distributed under the MIT license. The original license is included in the package and [repository](https://github.com/actionanand/ar-popover/blob/2-popover-ng-16/LICENSE.md).

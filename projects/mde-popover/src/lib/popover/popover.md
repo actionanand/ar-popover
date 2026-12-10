@@ -1,260 +1,138 @@
-# mde-popover
+# Angular Popover (legacy)
 
-`<mde-popover>` is a floating panel containing html content. 
+`@ng-ar/ar-popover` is an Angular CDK-based floating panel library. This repository preserves the original directive-based API for existing Angular applications.
 
+> **Deprecated:** New development has moved to [@ng-ar/popover](https://www.npmjs.com/package/@ng-ar/popover). This package is retained for historical compatibility. The replacement has renamed public symbols and selectors; review its documentation before migrating.
 
-By itself, the `<mde-popover>` element does not render anything. The popover is attached to and opened 
-via application of the `mdePopoverTriggerFor` directive:
-```html
-<mde-popover #appPopover="mdePopover">
-  <button md-button> Settings </button>
-  <button md-button> Help </button>
-</mde-popover>
+**[Demo index](https://actionanand.github.io/ar-popover/) · [Angular 16 examples](https://actionanand.github.io/ar-popover/angular-16/) · [Source](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16) · [Issues](https://github.com/actionanand/ar-popover/issues)**
 
-<button md-button [mdePopoverTriggerFor]="appPopover">
-   <md-icon>more_vert</md-icon>
-</button>
+The hosted demos are built from the corresponding compatibility branch using GitHub Actions.
+
+## Compatibility
+
+| Angular | Package major | Source | Demo |
+| --- | --- | --- | --- |
+| 15.x | 15.x | [Angular 15](https://github.com/actionanand/ar-popover/tree/1-popover-ng-15) | [Examples](https://actionanand.github.io/ar-popover/angular-15/) |
+| 16.x | 16.x | [Angular 16](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16) | [Examples](https://actionanand.github.io/ar-popover/angular-16/) |
+| 17.x | 17.x | [Angular 17](https://github.com/actionanand/ar-popover/tree/3-popover-ng-17) | [Examples](https://actionanand.github.io/ar-popover/angular-17/) |
+
+This README describes Angular 16 (`16.0.1`). These Angular versions are historical releases; this legacy package is not actively maintained.
+
+## Installation
+
+For existing Angular 16 applications, install the matching release and CDK major:
+
+```bash
+npm install @ng-ar/ar-popover@16.0.1 @angular/cdk@16
 ```
 
-### Toggling the popover programmatically
-The popover exposes an API to open/close programmatically. Please note that in this case, an 
-`mdePopoverTriggerFor` directive is still necessary to attach the popover to a trigger element in the DOM.
-You can disable the default triggerEvent by setting to `none`.
+Match the peer dependency ranges declared by the package: `@angular/animations ^16.2.12`, `@angular/cdk ^16.2.14`, `@angular/common ^16.2.12`, `@angular/core ^16.2.12`. Include the Angular animations package and enable BrowserAnimationsModule or NoopAnimationsModule in the application. Angular Material is optional.
 
-```ts
-class MyComponent {
-  @ViewChild(MdePopoverTrigger) trigger: MdePopoverTrigger;
-
-  someMethod() {
-    this.trigger.togglePopover();
-  }
-}
-```
-
-### Customizing popover position
-
-By default, the popover will display below (y-axis), after (x-axis), and overlapping its trigger.  The position can be changed
-using the `mdePopoverPositionX` (`before | after`) and `mdePopoverPositionY` (`above | below`) attributes.
-The popover can be be forced to not overlap the trigger using `[mdePopoverOverlapTrigger]="false"` attribute.
-
-```html
-<mde-popover #appPopover="mdePopover" mdePopoverPositionY="above">
-  <button md-button> Close </button>
-</mde-popover>
-
-<button md-button [mdePopoverTriggerFor]="appPopover">
-   <md-icon>more_vert</md-icon>
-</button>
-```
-
-
-
-
-### Disabling the Trigger
-
-The trigger element can be disabled using the attribute `[disabled]`.
-If the element doesn't nativly support the disabled attribute, 
-you will need to apply the following CSS to add that functionality to the element.
-This will be required to support the usage of disabled on elements such as `a, div, custom-element`.
+Add CDK overlay structural styles to your global stylesheet:
 
 ```css
-/* Elements with disabled attribute will have pointer events disabled */
-[disabled] {
-  pointer-events: none;
-}
-
-/* This prevents it from being disabled when it has the disabled attribute with a value of false. */
-[disabled="false"] {
-  pointer-events: initial;
-}
+@import '@angular/cdk/overlay-prebuilt.css';
 ```
 
+## Module setup
 
+```typescript
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MdePopoverModule } from '@ng-ar/ar-popover';
+import { AppComponent } from './app.component';
 
-
-
-
-### Popover position target reference
-
-The popover positioning by default is calculated from the trigger element.
-You can override positioning by referencing another component `[mdePopoverTargetAt]="templateRef"`.
-This allows you to have multiple popovers positioned in the same place. See example app [here](https://uixd.co.uk/open-source-software/material-extended/demo).
- 
-
-```html
-<mde-popover #appPopoverNotifications="mdePopover">
-  Notifcations
-</mde-popover>
-
-<mde-popover #appPopoverAccount="mdePopover">
-  <button md-button> Profile </button>
-  <button md-button> Logout </button>
-</mde-popover>
-
-<md-toolbar #appToolbar>
-
-  <button md-button [mdePopoverTriggerFor]="appPopoverNotifications" [mdePopoverTargetAt]="appToolbar">
-     <md-icon>notifications</md-icon>
-  </button>
-  
-  <button md-button [mdePopoverTriggerFor]="appPopoverAccount" [mdePopoverTargetAt]="appToolbar">
-     <md-icon>face</md-icon>
-  </button>
-
-</md-toolbar>
+@NgModule({
+  declarations: [AppComponent],
+  imports: [BrowserModule, BrowserAnimationsModule, MdePopoverModule],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
 ```
 
-
-### Popover position target native element with directive
-When targeting a native element or a component that doesn't expose the ElementRef.
+## Click popover
 
 ```html
-<mde-popover #appPopover1="mdePopover">
-  Popover one content.
-</mde-popover>
-
-<mde-popover #appPopover2="mdePopover">
-  Popover two content.
-</mde-popover>
-
-<div mdePopoverTarget #appElement="mdePopoverTarget">
-
-  <button md-button [mdePopoverTriggerFor]="appPopover1" [mdePopoverTargetAt]="appElement">
-     Show Popover one
-  </button>
-  
-  <button md-button [mdePopoverTriggerFor]="appPopover2" [mdePopoverTargetAt]="appElement">
-     Show Popover two
-  </button>
-  
-</div>
-```
-
-
-### Popover position target with mde-popover-target component
-You can use the `<mde-popover-target>` as the target reference.
-
-```html
-<mde-popover #appPopover1="mdePopover">
-  Popover one content.
-</mde-popover>
-
-<mde-popover #appPopover2="mdePopover">
-  Popover two content.
-</mde-popover>
-
-<mde-popover-target #appElement="mdePopoverTarget">
-
-  <button md-button [mdePopoverTriggerFor]="appPopover1" [mdePopoverTargetAt]="appElement">
-     Show Popover one
-  </button>
-  
-  <button md-button [mdePopoverTriggerFor]="appPopover2" [mdePopoverTargetAt]="appElement">
-     Show Popover two
-  </button>
-  
-</mde-popover-target>
-```
-
-### Popover FocusTrap
-
-The popover uses `cdkTrapFocus` to trap focus within the popover, by default this is enabled.
-The popover can be be forced to not focus trap using `[mdeFocusTrapEnabled]="false"` attribute.
-```html
-<mde-popover #appPopoverAccount="mdePopover" [mdeFocusTrapEnabled]="false">
-  <button md-button> Profile </button>
-  <button md-button> Logout </button>
-</mde-popover>
-
-<button md-button [mdePopoverTriggerFor]="appPopoverAccount">
-   <md-icon>face</md-icon>
+<button type="button" [mdePopoverTriggerFor]="menu" mdePopoverTriggerOn="click">
+  Open menu
 </button>
+<mde-popover #menu="mdePopover" [mdePopoverOverlapTrigger]="false">
+  <div class="popover-panel">Settings and help</div>
+</mde-popover>
 ```
 
-### Keyboard interaction
-- <kbd>TAB</kbd>: Focus next element
-- <kbd>SHIFT</kbd> + <kbd>TAB</kbd>: Focus previous element
-- <kbd>ESC</kbd>: Exit popover
+Style the projected content yourself; this library provides positioning and interaction, not a Material theme.
 
+```css
+.popover-panel {
+  background: white;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #0002;
+}
+```
 
-# API reference
+## Hover and manual controls
 
-### MdePopover
-##### Selector: `mde-popover`
-##### Exported as: `mdePopover`
+```html
+<button type="button" [mdePopoverTriggerFor]="preview" mdePopoverTriggerOn="hover">
+  Preview
+</button>
+<mde-popover #preview="mdePopover"
+  [mdeFocusTrapEnabled]="false" [mdeFocusTrapAutoCaptureEnabled]="false">
+  <div class="popover-panel">Preview text</div>
+</mde-popover>
 
-##### Properties
-| Name                                                                    | Description                                                                                                                                                                                                                          |
-|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| @Input('mdePopoverPositionX') positionX                                 | Position of the popover in the X axis.                                                                                                                                                                                               |
-| @Input('mdePopoverPositionY') positionY                                 | Position of the popover in the Y axis.                                                                                                                                                                                               |
-| @Input('mdePopoverTriggerOn') triggerEvent                              | Event for triggering popover click, hover and none. Default: click                                                                                                                                                                   |
-| @Input('mdePopoverEnterDelay') enterDelay                               | Delay for popover before enters                                                                                                                                                                                                      |
-| @Input('mdePopoverLeaveDelay') leaveDelay                               | Delay for popover before leaves                                                                                                                                                                                                      |
-| @Input('mdePopoverOverlapTrigger') overlapTrigger                       | Whether the popover should overlap its trigger.                                                                                                                                                                                      |
-| @Input('mdePopoverOffsetX') targetOffsetX                               | Offset position of the popover from target in the X axis.                                                                                                                                                                            |
-| @Input('mdePopoverOffsetY') targetOffsetY                               | Offset position of the popover from target in the Y axis.                                                                                                                                                                            |
-| @Input('mdePopoverArrowOffsetX') arrowOffsetX                           | Offset position of the popover arrow from the X axis.                                                                                                                                                                                |
-| @Input('mdePopoverArrowWidth') arrowWidth                               | Arrow width in pixels.                                                                                                                                                                                                               |
-| @Input('mdePopoverArrowColor') arrowColor                               | Arrow color, accepts CSS color values. Default: rgba(0, 0, 0, 0.12)                                                                                                                                                                  |
-| @Input('mdePopoverCloseOnClick') closeOnClick                           | Whether the popover should close on click.                                                                                                                                                                                           |
-| @Input('mdeFocusTrapEnabled') focusTrapEnabled                          | Whether the popover should focus trap.                                                                                                                                                                                               |
-| @Input('mdeFocusTrapAutoCaptureEnabled') focusTrapAutoCaptureEnabled    | Whether the popover should focus trap auto capture focus                                                                                                                                                                                              |
-| @Input('class') classList                                               | This method takes classes set on the host mde-popover element and applies them on the popover template that displays in the overlay container. Otherwise, it's difficult to style the containing popover from outside the component. |
-| templateRef                                                             | Template reference                                                                                                                                                                                                                   |
-| @Output() close                                                         | Event emitted when the popover is closed.                                                                                                                                                                                            |                                                                                                                                                                                                                                     |
+<button type="button" [mdePopoverTriggerFor]="editor" mdePopoverTriggerOn="none"
+  #trigger="mdePopoverTrigger" (click)="trigger.togglePopover()">Edit</button>
+<mde-popover #editor="mdePopover" [mdePopoverCloseOnClick]="false">
+  <div class="popover-panel">
+    <label>Name <input type="text"></label>
+    <button type="button" (click)="trigger.closePopover()">Done</button>
+  </div>
+</mde-popover>
+```
 
-##### Methods
-`setPositionClasses`
+Use click/manual triggers for interactive content. The trigger exposes openPopover(), closePopover(), togglePopover() and destroyPopover(), plus opened and closed events.
 
-It's necessary to set position-based classes to ensure the popover panel animation folds out from the correct direction.
+## API overview
 
-| Parameters |
-|------------|
-| `posX?`    |
-| `posY?`    |
+| Input | Values / purpose |
+| --- | --- |
+| `mdePopoverPositionX` | before, after |
+| `mdePopoverPositionY` | above, below |
+| `mdePopoverTriggerOn` | click, hover, none |
+| `mdePopoverScrollStrategy` | noop, close, block, reposition (panel) |
+| `mdePopoverEnterDelay`, `mdePopoverLeaveDelay` | Delay in milliseconds |
+| `mdePopoverOverlapTrigger` | Allow overlap with the anchor |
+| `mdePopoverOffsetX`, `mdePopoverOffsetY` | Anchor offset in pixels |
+| `mdePopoverArrowOffsetX` | Arrow offset |
+| `mdePopoverArrowWidth`, `mdePopoverArrowColor` | Arrow styling |
+| `mdePopoverCloseOnClick` | Close on content click |
+| `mdePopoverBackdropCloseOnClick` | Close on backdrop click (trigger) |
+| `mdePopoverDisableAnimation` | Disable panel animation |
+| `mdeFocusTrapEnabled`, `mdeFocusTrapAutoCaptureEnabled` | Focus behavior |
 
+Use `[mdePopoverTargetAt]` with an element marked `mdePopoverTarget` (exported as `mdePopoverTarget`) for a shared anchor. The panel exposes the close event. See the [implementation](https://github.com/actionanand/ar-popover/tree/2-popover-ng-16/projects/mde-popover/src/lib/popover) for the precise API.
 
+## Run the demo locally
 
+Use the corresponding branch with Node.js 18.20.8 (historical toolchain):
 
+```bash
+git clone https://github.com/actionanand/ar-popover.git
+cd ar-popover
+git switch 2-popover-ng-16
+npm ci --legacy-peer-deps
+npm run legacy:serve
+```
 
+Open http://localhost:4200/. Build and package the library with `npm run legacy:build` and `npm run legacy:pack`. The demo imports the compiled scoped package.
 
+## Attribution and license
 
-### MdePopoverTrigger
-This directive is intended to be used in conjunction with an mde-popover tag. It is responsible for toggling the display of the provided popover instance.
+This is a fork and adaptation of [Angular Popover by Joe Jordan Brown / UIXD](https://github.com/joejordanbrown/popover), not an original implementation. The upstream project was created in connection with [Angular Material issue #2691](https://github.com/angular/components/issues/2691). The fork retains the original API and adapts it for historical Angular versions. Original contributors are credited through the Git history.
 
-##### Selector: `[mdePopoverTriggerFor]`
-##### Exported as: `mdePopoverTrigger`
-
-| Name                                                          | Description                                                                             |
-|---------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| @Input('mdePopoverTriggerFor') popover                        | References the popover instance that the trigger is associated with.                    |
-| @Input('mdePopoverTargetAt') targetElement                    | References the popover target instance that the popover positioning is associated with. |
-| @Input('mdePopoverPositionX') positionX                       | Position of the popover in the X axis.                                                  |
-| @Input('mdePopoverPositionY') positionY                       | Position of the popover in the Y axis.                                                  |
-| @Input('mdePopoverTriggerOn') triggerEvent                    | Event for triggering popover click, hover and none. Default: click                      |
-| @Input('mdePopoverEnterDelay') enterDelay                     | Delay for popover before enters                                                         |
-| @Input('mdePopoverLeaveDelay') leaveDelay                     | Delay for popover before leaves                                                         |
-| @Input('mdePopoverOverlapTrigger') overlapTrigger             | Whether the popover should overlap its trigger.                                         |
-| @Input('mdePopoverOffsetX') targetOffsetX                     | Offset position of the popover from target in the X axis.                               |
-| @Input('mdePopoverOffsetY') targetOffsetY                     | Offset position of the popover from target in the Y axis.                               |
-| @Input('mdePopoverArrowOffsetX') arrowOffsetX                 | Offset position of the popover arrow from the X axis.                                   |
-| @Input('mdePopoverArrowWidth') arrowWidth                     | Arrow width in pixels.                                                                  |
-| @Input('mdePopoverArrowColor') arrowColor                     | Arrow color, accepts CSS color values. Default: rgba(0, 0, 0, 0.12)                     |
-| @Input('mdePopoverCloseOnClick') closeOnClick                 | Whether the popover should close on click.                                              |
-| @Input('mdePopoverBackdropCloseOnClick') backdropCloseOnClick | Whether the popover should close on backdrop click.                                     |
-| @Output() opened                                              | Event emitted when the associated popover is opened.                                    |
-| @Output() closed                                              | Event emitted when the associated popover is closed.                                    |
-
-##### Methods
-`togglePopover`
-Toggles the popover between the open and closed states.
-
-`openPopover`
-Opens the popover.
-
-`closePopover`
-Closes the popover.
-
-`destroyPopover`
-Removes the popover from the DOM.
+Copyright (c) 2018 UIXD LTD. Distributed under the MIT license. The original license is included in the package and [repository](https://github.com/actionanand/ar-popover/blob/2-popover-ng-16/LICENSE.md).

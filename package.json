@@ -1,6 +1,6 @@
 {
   "name": "@ng-ar/ar-popover",
-  "description": "Angular Material Extended",
+  "description": "Historical Angular Popover workspace (deprecated package)",
   "version": "16.0.0",
   "author": "Anand Raja",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "url": "git+https://github.com/actionanand/ar-popover.git"
   },
   "bugs": {
-    "url": "https://github.com/niewicz/popover/issues"
+    "url": "https://github.com/actionanand/ar-popover/issues"
   },
   "keywords": [
     "angular",
@@ -21,21 +21,20 @@
     "components",
     "popover"
   ],
-  "engines": {
-    "node": ">= 8.9.0",
-    "npm": ">= 5.5.1"
-  },
   "scripts": {
     "ng": "ng",
     "start": "npm run build:library && npm run serve",
     "serve": "ng serve --aot",
     "build": "ng build",
-    "build:library": "ng build mde-popover && npm run postbuild:library",
-    "build:library:prod": "ng build mde-popover --configuration production && npm run postbuild:library",
+    "build:library": "ng build mde-popover --configuration production",
+    "build:library:prod": "ng build mde-popover --configuration production",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e",
-    "postbuild:library": "cp -f *.md dist/mde-popover"
+    "legacy:build": "ng build mde-popover --configuration production",
+    "legacy:demo": "ng build legacy-popover-demo --configuration production",
+    "legacy:serve": "npm run legacy:build && ng serve legacy-popover-demo",
+    "legacy:pack": "npm pack ./dist/mde-popover --pack-destination dist"
   },
   "dependencies": {
     "@angular/animations": "^16.2.12",
@@ -75,6 +74,7 @@
     "tslint": "~6.1.0",
     "typescript": "~4.9.5"
   },
-  "homepage": "https://github.com/niewicz/popover#readme",
-  "main": "index.d.ts"
+  "homepage": "https://actionanand.github.io/ar-popover/",
+  "main": "index.d.ts",
+  "private": true
 }

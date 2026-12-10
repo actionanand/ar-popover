@@ -1,6 +1,6 @@
 {
   "name": "@ng-ar/ar-popover",
-  "version": "16.0.0",
+  "version": "16.0.1",
   "dependencies": {
     "tslib": "^2.0.0"
   },
@@ -9,5 +9,23 @@
     "@angular/cdk": "^16.2.14",
     "@angular/common": "^16.2.12",
     "@angular/core": "^16.2.12"
-  }
+  },
+  "description": "Deprecated Angular CDK popover compatibility package; fork of Angular Popover by Joe Jordan Brown / UIXD.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/actionanand/ar-popover.git",
+    "directory": "projects/mde-popover"
+  },
+  "bugs": {
+    "url": "https://github.com/actionanand/ar-popover/issues"
+  },
+  "homepage": "https://actionanand.github.io/ar-popover/angular-16/",
+  "keywords": [
+    "angular",
+    "popover",
+    "cdk",
+    "overlay",
+    "legacy"
+  ]
 }

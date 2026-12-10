@@ -1,0 +1,13 @@
+@import '@angular/cdk/overlay-prebuilt.css';
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#172b25;background:#f4f7f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:32px 20px 48px}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:12px 0}h2{font-size:1.1rem;margin:0 0 8px}
+p{line-height:1.6}a{color:#086747}nav{display:flex;flex-wrap:wrap;gap:16px}
+.notice{background:#fff6df;border:1px solid #e5cb90;padding:14px 18px;border-radius:10px}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+section,.panel{background:white;border:1px solid #dce6e0;border-radius:12px;padding:20px}
+.panel{box-shadow:0 8px 24px #172b2526;max-width:min(280px,85vw)}
+button{background:#11674b;border:0;color:white;font:inherit;padding:10px 14px;border-radius:7px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d4941c;outline-offset:3px}
+.panel button{margin-top:12px}input{width:100%;font:inherit;padding:9px;border:1px solid #879c91;border-radius:5px}
+footer{border-top:1px solid #dce6e0;padding-top:16px;font-size:.9rem}
