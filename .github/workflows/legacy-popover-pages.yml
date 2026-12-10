@@ -24,7 +24,7 @@ jobs:
           - angular: 16
             ref: 2-popover-ng-16
           - angular: 17
-            ref: 3-popover-ng-17
+            ref: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,21 +69,63 @@ jobs:
           cp demo/landing.html site/index.html
           cp LICENSE.md site/LICENSE.txt
           touch site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: compiled-site
           path: site
+          include-hidden-files: true
+          if-no-files-found: error
 
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/master'
     needs: assemble
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: read
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check branch publishing credential
+        env:
+          DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::error::Create the PAGES_DEPLOY_TOKEN Actions secret with Contents read/write access to this repository."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          path: publish-repo
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: compiled-site
+          path: site
+      - name: Publish compiled website to gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for version in 15 16 17; do
+            test -f "site/angular-$version/index.html"
+          done
+          test -f site/index.html
+          touch site/.nojekyll
+          cd publish-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin refs/heads/gh-pages; then
+            git fetch --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+            git switch -C gh-pages origin/gh-pages
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git switch --orphan gh-pages
+          fi
+          rsync -a --delete --exclude='/.git' ../site/ ./
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Compiled site is unchanged."
+          else
+            git commit -m "Deploy compiled demos from ${GITHUB_SHA}"
+            git push origin HEAD:refs/heads/gh-pages
+          fi

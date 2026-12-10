@@ -131,6 +131,10 @@ npm run legacy:serve
 
 Open http://localhost:4200/. Build and package the library with `npm run legacy:build` and `npm run legacy:pack`. The demo imports the compiled scoped package.
 
+## Hosted demo deployment
+
+See [GitHub Pages deployment](DEPLOYMENT.md) for the source/compiled branch layout and maintainer setup.
+
 ## Attribution and license
 
 This is a fork and adaptation of [Angular Popover by Joe Jordan Brown / UIXD](https://github.com/joejordanbrown/popover), not an original implementation. The upstream project was created in connection with [Angular Material issue #2691](https://github.com/angular/components/issues/2691). The fork retains the original API and adapts it for historical Angular versions. Original contributors are credited through the Git history.
