@@ -75,26 +75,22 @@ jobs:
           path: site
           include-hidden-files: true
           if-no-files-found: error
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
 
   publish:
     if: github.ref == 'refs/heads/master'
     needs: assemble
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
-      - name: Check branch publishing credential
-        env:
-          DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
-        run: |
-          if [ -z "$DEPLOY_TOKEN" ]; then
-            echo "::error::Create the PAGES_DEPLOY_TOKEN Actions secret with Contents read/write access to this repository."
-            exit 1
-          fi
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          token: ${{ github.token }}
           path: publish-repo
           fetch-depth: 1
       - uses: actions/download-artifact@v4
@@ -129,3 +125,33 @@ jobs:
             git commit -m "Deploy compiled demos from ${GITHUB_SHA}"
             git push origin HEAD:refs/heads/gh-pages
           fi
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check Pages publishing source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          if ! build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type); then
+            echo "::error::Enable Settings > Pages > Source: GitHub Actions. The compiled gh-pages branch has already been published. Then rerun the failed deploy job."
+            exit 1
+          fi
+          if [ "$build_type" != workflow ]; then
+            echo "::error::Set Settings > Pages > Source to GitHub Actions and allow master in the github-pages environment, then rerun the failed deploy job."
+            exit 1
+          fi
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
